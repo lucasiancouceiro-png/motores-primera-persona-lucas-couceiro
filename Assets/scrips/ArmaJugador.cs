@@ -1,6 +1,8 @@
 
+
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.EventSystems;
 
 public class ArmaJugador : MonoBehaviour
 {
@@ -14,6 +16,13 @@ public class ArmaJugador : MonoBehaviour
     void Update()
     {
         if (Mouse.current == null)
+            return;
+
+        if (Time.timeScale == 0f)
+            return;
+
+        if (EventSystem.current != null &&
+            EventSystem.current.IsPointerOverGameObject())
             return;
 
         if (Mouse.current.leftButton.wasPressedThisFrame &&

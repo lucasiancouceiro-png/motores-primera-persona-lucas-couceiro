@@ -15,7 +15,12 @@ public class GameManager : MonoBehaviour
     public TMP_Text defeatText;
 
     public GameObject restartButton;
+    public GameObject menuButton;
     public GameObject defeatImage;
+
+    public AudioSource musicaFondo;
+    public AudioSource musicaVictoria;
+    public AudioSource musicaDerrota;
 
     private bool gameEnded = false;
 
@@ -23,7 +28,7 @@ public class GameManager : MonoBehaviour
     {
         Instance = this;
     }
-
+    
     void Start()
     {
         Time.timeScale = 1f;
@@ -31,10 +36,13 @@ public class GameManager : MonoBehaviour
         victoryText.gameObject.SetActive(false);
         defeatText.gameObject.SetActive(false);
         restartButton.SetActive(false);
+        menuButton.SetActive(false);
         defeatImage.SetActive(false);
 
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
+
+        musicaFondo.Play();
 
         UpdateUI();
     }
@@ -55,6 +63,10 @@ public class GameManager : MonoBehaviour
             victoryText.text = "¡El amor siempre gana!";
 
             restartButton.SetActive(true);
+            menuButton.SetActive(true);
+
+            musicaFondo.Stop();
+            musicaVictoria.Play();
 
             UnlockMouse();
 
@@ -73,6 +85,10 @@ public class GameManager : MonoBehaviour
 
         defeatImage.SetActive(true);
         restartButton.SetActive(true);
+        menuButton.SetActive(true);
+
+        musicaFondo.Stop();
+        musicaDerrota.Play();
 
         UnlockMouse();
 
@@ -98,5 +114,15 @@ public class GameManager : MonoBehaviour
         Cursor.visible = false;
 
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
+
+    public void ReturnToMenu()
+    {
+        Time.timeScale = 1f;
+
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+
+        SceneManager.LoadScene("MenuPrincipal");
     }
 }
