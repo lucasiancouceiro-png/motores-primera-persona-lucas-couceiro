@@ -11,6 +11,8 @@ public class ArmaJugador : MonoBehaviour
 
     public float tiempoEntreDisparos = 0.3f;
 
+    public AudioSource sonidoDisparo;
+
     private float proximoDisparo;
 
     void Update()
@@ -35,6 +37,10 @@ public class ArmaJugador : MonoBehaviour
             }
 
             Disparar();
+
+            if (sonidoDisparo != null)
+                sonidoDisparo.Play();
+
             proximoDisparo = Time.time + tiempoEntreDisparos;
         }
     }
