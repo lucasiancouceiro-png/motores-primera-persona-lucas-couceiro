@@ -10,7 +10,10 @@ public class GameManager : MonoBehaviour
     public int enemiesToWin = 10;
     public int enemiesKilled = 0;
 
+    public int puntos = 0;
+
     public TMP_Text enemiesText;
+    public TMP_Text puntosText;
     public TMP_Text victoryText;
     public TMP_Text defeatText;
 
@@ -28,7 +31,7 @@ public class GameManager : MonoBehaviour
     {
         Instance = this;
     }
-    
+
     void Start()
     {
         Time.timeScale = 1f;
@@ -74,6 +77,15 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    public void SumarPuntos(int cantidad)
+    {
+        if (gameEnded) return;
+
+        puntos += cantidad;
+
+        UpdateUI();
+    }
+
     public void PlayerDefeated()
     {
         if (gameEnded) return;
@@ -98,6 +110,7 @@ public class GameManager : MonoBehaviour
     void UpdateUI()
     {
         enemiesText.text = "Elvis eliminados: " + enemiesKilled + "/" + enemiesToWin;
+        puntosText.text = "Puntos: " + puntos;
     }
 
     void UnlockMouse()
