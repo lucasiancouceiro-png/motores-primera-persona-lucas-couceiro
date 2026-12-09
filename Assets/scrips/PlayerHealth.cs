@@ -1,11 +1,9 @@
-
-
 using UnityEngine;
 using TMPro;
 
 public class PlayerHealth : MonoBehaviour
 {
-    public int maxHealth = 7;
+    public int maxHealth = 50;
     public TMP_Text livesText;
 
     private int currentHealth;
@@ -63,6 +61,13 @@ public class PlayerHealth : MonoBehaviour
     void OnControllerColliderHit(ControllerColliderHit hit)
     {
         if (hit.gameObject.CompareTag("Enemy"))
+        {
+            TakeDamage(1);
+        }
+    }
+    void OnCollisionStay(Collision collision)
+    {
+        if (collision.gameObject.CompareTag("Enemy"))
         {
             TakeDamage(1);
         }
