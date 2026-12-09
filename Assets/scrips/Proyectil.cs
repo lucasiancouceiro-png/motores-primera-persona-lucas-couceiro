@@ -4,7 +4,7 @@ using UnityEngine;
 public class Proyectil : MonoBehaviour
 {
     public float velocidad = 25f;
-    public float tiempoVida = 3f;
+    public float tiempoVida = 30f;
     public int daño = 1;
 
     private Rigidbody rb;
@@ -15,6 +15,11 @@ public class Proyectil : MonoBehaviour
         rb.linearVelocity = transform.forward * velocidad;
 
         Destroy(gameObject, tiempoVida);
+    }
+
+    void DestruirProyectil()
+    {
+        Destroy(gameObject);
     }
 
     void OnCollisionEnter(Collision collision)
